@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Khafeef — the small Android app that gives your phone room</title>
 <meta name="description" content="Save WhatsApp statuses, compress photos and video, grab media from a link, and clear the cache filling your phone. No account, everything on your device.">
 <meta name="theme-color" content="#0A0C13">
-<link rel="icon" href="icon%20(3).png">
+<link rel="icon" href="icon%20(3).png?v=20261225-1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -131,12 +134,30 @@
   .sticky.show{transform:translateY(0)}
   @media (max-width:900px){.sticky{display:flex}}
 </style>
+<script>
+(function(){
+  var DEPLOY = '20261225-1';
+  try {
+    fetch('version.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.v || j.v === DEPLOY) return;
+        var key = 'khafeef-reload-' + j.v;
+        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1'); } catch(e) {}
+        var u = new URL(location.href);
+        u.searchParams.set('v', j.v);
+        location.replace(u.toString());
+      })
+      .catch(function(){});
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
 <div class="top">
   <div class="wrap top-in">
-    <a class="mark" href="#top"><img src="icon%20(3).png" alt="Khafeef"><span>Khafeef</span></a>
+    <a class="mark" href="#top"><img src="icon%20(3).png?v=20261225-1" alt="Khafeef"><span>Khafeef</span></a>
     <nav>
       <a href="#screens" data-i18n="navShots">Screens</a>
       <a href="#features" data-i18n="navFeatures">Features</a>
@@ -153,7 +174,7 @@
       <h1 data-i18n-html="h1">Your phone,<br><em>a little lighter</em></h1>
       <p class="lede" data-i18n="lede">Save the statuses you like, shrink the photos and videos you keep, and clear the cache that quietly eats your space.</p>
       <div class="cta-row">
-        <a class="cta" href="khafeef.apk" download>
+        <a class="cta" href="khafeef.apk?v=20261225-1" download>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
           <span><span data-i18n="cta">Download</span><small data-i18n="ctaSmall">Android · 16 MB · free</small></span>
         </a>
@@ -162,7 +183,7 @@
     </div>
     <div class="hero-art">
       <div class="appmark">
-        <img src="icon%20(3).png" alt="Khafeef app icon">
+        <img src="icon%20(3).png?v=20261225-1" alt="Khafeef app icon">
         <b>Khafeef</b>
       </div>
     </div>
@@ -177,19 +198,19 @@
     </div>
     <div class="gallery-wrap">
       <div class="gallery">
-        <figure class="shot-en"><img src="s1-en.png" alt="Home"><figcaption data-i18n="cap1">Home</figcaption></figure>
-        <figure class="shot-en"><img src="s2-en.png" alt="Statuses"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
-        <figure class="shot-en"><img src="s3-en.png" alt="Compress"><figcaption data-i18n="cap3">Compress</figcaption></figure>
-        <figure class="shot-en"><img src="s4-en%20(2).png" alt="Settings"><figcaption data-i18n="cap4">Settings</figcaption></figure>
-        <figure class="shot-en"><img src="s5-en.png" alt="Clean up"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
-        <figure class="shot-en"><img src="s6-en%20(2).png" alt="Save from a link"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
+        <figure class="shot-en"><img src="s1-en.png?v=20261225-1" alt="Home"><figcaption data-i18n="cap1">Home</figcaption></figure>
+        <figure class="shot-en"><img src="s2-en.png?v=20261225-1" alt="Statuses"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
+        <figure class="shot-en"><img src="s3-en.png?v=20261225-1" alt="Compress"><figcaption data-i18n="cap3">Compress</figcaption></figure>
+        <figure class="shot-en"><img src="s4-en%20(2).png?v=20261225-1" alt="Settings"><figcaption data-i18n="cap4">Settings</figcaption></figure>
+        <figure class="shot-en"><img src="s5-en.png?v=20261225-1" alt="Clean up"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
+        <figure class="shot-en"><img src="s6-en%20(2).png?v=20261225-1" alt="Save from a link"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
 
-        <figure class="shot-ar"><img src="s1%20(3).png" alt="الرئيسية"><figcaption data-i18n="cap1">Home</figcaption></figure>
-        <figure class="shot-ar"><img src="s2%20(3).png" alt="الحالات"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
-        <figure class="shot-ar"><img src="s3%20(3).png" alt="الضغط"><figcaption data-i18n="cap3">Compress</figcaption></figure>
-        <figure class="shot-ar"><img src="s4-ar%20(2).png" alt="الإعدادات"><figcaption data-i18n="cap4">Settings</figcaption></figure>
-        <figure class="shot-ar"><img src="s5-ar.png" alt="تنضيف المساحة"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
-        <figure class="shot-ar"><img src="s6-ar%20(2).png" alt="تنزيل من لينك"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
+        <figure class="shot-ar"><img src="s1%20(3).png?v=20261225-1" alt="الرئيسية"><figcaption data-i18n="cap1">Home</figcaption></figure>
+        <figure class="shot-ar"><img src="s2%20(3).png?v=20261225-1" alt="الحالات"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
+        <figure class="shot-ar"><img src="s3%20(3).png?v=20261225-1" alt="الضغط"><figcaption data-i18n="cap3">Compress</figcaption></figure>
+        <figure class="shot-ar"><img src="s4-ar%20(2).png?v=20261225-1" alt="الإعدادات"><figcaption data-i18n="cap4">Settings</figcaption></figure>
+        <figure class="shot-ar"><img src="s5-ar.png?v=20261225-1" alt="تنضيف المساحة"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
+        <figure class="shot-ar"><img src="s6-ar%20(2).png?v=20261225-1" alt="تنزيل من لينك"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
       </div>
     </div>
   </div>
@@ -259,7 +280,7 @@
 
 <div id="end" aria-hidden="true"></div>
 
-<a class="sticky" id="sticky" href="khafeef.apk" download>
+<a class="sticky" id="sticky" href="khafeef.apk?v=20261225-1" download>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
   <span data-i18n="cta">Download</span>
 </a>
