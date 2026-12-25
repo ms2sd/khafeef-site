@@ -58,9 +58,9 @@
   .cta small{display:block;font-weight:500;font-size:11.5px;opacity:.85;margin-top:1px}
   .cta-meta{color:var(--muted-2);font-size:13px}
   .hero-art{display:flex;justify-content:center}
-  .device{position:relative;width:min(300px,72vw);aspect-ratio:390/844;border-radius:46px;background:#05070C;border:1px solid #2A3346;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 10px #0B0F18,0 0 0 11px #232B3B;overflow:hidden}
-  .device img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:38px}
-  .device::after{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:104px;height:24px;background:#05070C;border-radius:999px;z-index:2}
+  .appmark{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .appmark img{width:clamp(140px,20vw,200px);height:auto;border-radius:26%;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+  .appmark b{font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.6px;color:#fff;line-height:1}
   @media (max-width:900px){
     .hero-in{grid-template-columns:1fr;gap:36px;text-align:center}
     .lede{margin-inline:auto}
@@ -160,9 +160,9 @@
       </div>
     </div>
     <div class="hero-art">
-      <div class="device">
-        <img class="shot-en" src="s1-en.png" alt="Khafeef home screen">
-        <img class="shot-ar" src="s1%20(3).png" alt="الشاشة الرئيسية">
+      <div class="appmark">
+        <img src="icon%20(3).png" alt="Khafeef app icon">
+        <b>Khafeef</b>
       </div>
     </div>
   </div>
