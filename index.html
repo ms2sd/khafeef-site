@@ -32,7 +32,8 @@
   .top{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(10,12,19,.72);border-bottom:1px solid rgba(34,42,59,.7)}
   .top-in{display:flex;align-items:center;gap:14px;height:64px}
   .mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px}
-  .mark img{width:28px;height:28px;border-radius:8px}
+  .mark img{width:28px;height:28px;border-radius:8px;transition:width .2s ease,height .2s ease,border-radius .2s ease,box-shadow .2s ease}
+  .top.pinned .mark img{width:34px;height:34px;border-radius:10px;box-shadow:0 8px 20px rgba(91,108,255,.35)}
   .top nav{margin-inline-start:auto;display:flex;align-items:center;gap:18px}
   .top nav a{color:var(--muted);font-size:14px;font-weight:500}
   .top nav a:hover{color:var(--ink)}
@@ -355,9 +356,13 @@
   // Sticky download bar: appears once the hero has scrolled away.
   var sticky = document.getElementById('sticky');
   var hero = document.querySelector('.hero');
+  var topBar = document.querySelector('.top');
+  var heroMark = document.querySelector('.appmark');
   function onScroll() {
     var past = window.scrollY > hero.offsetHeight * 0.9;
     sticky.classList.toggle('show', past);
+    var markGone = !heroMark || heroMark.getBoundingClientRect().bottom < 56;
+    topBar.classList.toggle('pinned', markGone);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
