@@ -9,7 +9,7 @@
 <title>Khafeef — the small Android app that gives your phone room</title>
 <meta name="description" content="Save WhatsApp statuses, compress photos and video, grab media from a link, and clear the cache filling your phone. No account, everything on your device.">
 <meta name="theme-color" content="#0A0C13">
-<link rel="icon" href="icon%20(3).png?v=20261225-7">
+<link rel="icon" href="icon%20(3).png?v=20261225-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -61,6 +61,8 @@
   .cta:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(91,108,255,.45)}
   .cta small{display:block;font-weight:500;font-size:11.5px;opacity:.85;margin-top:1px}
   .cta-meta{color:var(--muted-2);font-size:13px}
+  .ver{color:var(--muted-2);font-size:13px;border:1px solid var(--line);padding:4px 10px;border-radius:999px;transition:.18s}
+  .ver:hover{color:var(--ink);border-color:rgba(91,108,255,.5)}
   .hero-art{display:flex;justify-content:center}
   .appmark{display:flex;flex-direction:column;align-items:center;gap:20px}
   .appmark img{width:clamp(140px,20vw,200px);height:auto;border-radius:26%;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
@@ -136,7 +138,10 @@
 </style>
 <script>
 (function(){
-  var DEPLOY = '20261225-7';
+  var DEPLOY = '20261225-8';
+  var isPage = /\/($|index\.html$)/.test(location.pathname);
+  var alreadyChecked = /[?&]v=/.test(location.search);
+  if (!isPage || alreadyChecked) return;
   try {
     fetch('version.json?t=' + Date.now(), {cache:'no-store'})
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -157,7 +162,7 @@
 
 <div class="top">
   <div class="wrap top-in">
-    <a class="mark" href="#top"><img src="icon%20(3).png?v=20261225-7" alt="Khafeef"><span>Khafeef</span></a>
+    <a class="mark" href="#top"><img src="icon%20(3).png?v=20261225-8" alt="Khafeef"><span>Khafeef</span></a>
     <nav>
       <a href="#screens" data-i18n="navShots">Screens</a>
       <a href="#features" data-i18n="navFeatures">Features</a>
@@ -174,16 +179,17 @@
       <h1 data-i18n-html="h1">Your phone,<br><em>a little lighter</em></h1>
       <p class="lede" data-i18n="lede">Save the statuses you like, shrink the photos and videos you keep, and clear the cache that quietly eats your space.</p>
       <div class="cta-row">
-        <a class="cta" href="khafeef-v124.apk?v=20261225-7" download>
+        <a class="cta" href="khafeef-v124.apk?v=20261225-8" type="application/vnd.android.package-archive">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
           <span><span data-i18n="cta">Download</span><small data-i18n="ctaSmall">Android · 16 MB · free</small></span>
         </a>
         <span class="cta-meta" data-i18n="ctaMeta">No sign-up.</span>
+        <a class="ver" id="ver" href="https://github.com/ms2sd/khafeef/releases/tag/v1.2.4" target="_blank" rel="noopener">v1.2.4</a>
       </div>
     </div>
     <div class="hero-art">
       <div class="appmark">
-        <img src="icon%20(3).png?v=20261225-7" alt="Khafeef app icon">
+        <img src="icon%20(3).png?v=20261225-8" alt="Khafeef app icon">
         <b>Khafeef</b>
       </div>
     </div>
@@ -198,19 +204,19 @@
     </div>
     <div class="gallery-wrap">
       <div class="gallery">
-        <figure class="shot-en"><img src="s1-en-real.png?v=20261225-7" alt="Home"><figcaption data-i18n="cap1">Home</figcaption></figure>
-        <figure class="shot-en"><img src="s2-en-real.png?v=20261225-7" alt="Statuses"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
-        <figure class="shot-en"><img src="s3-en-real.png?v=20261225-7" alt="Compress"><figcaption data-i18n="cap3">Compress</figcaption></figure>
-        <figure class="shot-en"><img src="s4-en-real.png?v=20261225-7" alt="Settings"><figcaption data-i18n="cap4">Settings</figcaption></figure>
-        <figure class="shot-en"><img src="s5-en-real.png?v=20261225-7" alt="Clean up"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
-        <figure class="shot-en"><img src="s6-en-real.png?v=20261225-7" alt="Save from a link"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
+        <figure class="shot-en"><img src="s1-en-real.png?v=20261225-8" alt="Home"><figcaption data-i18n="cap1">Home</figcaption></figure>
+        <figure class="shot-en"><img src="s2-en-real.png?v=20261225-8" alt="Statuses"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
+        <figure class="shot-en"><img src="s3-en-real.png?v=20261225-8" alt="Compress"><figcaption data-i18n="cap3">Compress</figcaption></figure>
+        <figure class="shot-en"><img src="s4-en-real.png?v=20261225-8" alt="Settings"><figcaption data-i18n="cap4">Settings</figcaption></figure>
+        <figure class="shot-en"><img src="s5-en-real.png?v=20261225-8" alt="Clean up"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
+        <figure class="shot-en"><img src="s6-en-real.png?v=20261225-8" alt="Save from a link"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
 
-        <figure class="shot-ar"><img src="s1%20(3).png?v=20261225-7" alt="الرئيسية"><figcaption data-i18n="cap1">Home</figcaption></figure>
-        <figure class="shot-ar"><img src="s2%20(3).png?v=20261225-7" alt="الحالات"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
-        <figure class="shot-ar"><img src="s3%20(3).png?v=20261225-7" alt="الضغط"><figcaption data-i18n="cap3">Compress</figcaption></figure>
-        <figure class="shot-ar"><img src="s4-ar%20(2).png?v=20261225-7" alt="الإعدادات"><figcaption data-i18n="cap4">Settings</figcaption></figure>
-        <figure class="shot-ar"><img src="s5-ar.png?v=20261225-7" alt="تنضيف المساحة"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
-        <figure class="shot-ar"><img src="s6-ar%20(2).png?v=20261225-7" alt="تنزيل من لينك"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
+        <figure class="shot-ar"><img src="s1%20(3).png?v=20261225-8" alt="الرئيسية"><figcaption data-i18n="cap1">Home</figcaption></figure>
+        <figure class="shot-ar"><img src="s2%20(3).png?v=20261225-8" alt="الحالات"><figcaption data-i18n="cap2">Statuses</figcaption></figure>
+        <figure class="shot-ar"><img src="s3%20(3).png?v=20261225-8" alt="الضغط"><figcaption data-i18n="cap3">Compress</figcaption></figure>
+        <figure class="shot-ar"><img src="s4-ar%20(2).png?v=20261225-8" alt="الإعدادات"><figcaption data-i18n="cap4">Settings</figcaption></figure>
+        <figure class="shot-ar"><img src="s5-ar.png?v=20261225-8" alt="تنضيف المساحة"><figcaption data-i18n="cap5">Clean up</figcaption></figure>
+        <figure class="shot-ar"><img src="s6-ar%20(2).png?v=20261225-8" alt="تنزيل من لينك"><figcaption data-i18n="cap6">Save from a link</figcaption></figure>
       </div>
     </div>
   </div>
@@ -280,7 +286,7 @@
 
 <div id="end" aria-hidden="true"></div>
 
-<a class="sticky" id="sticky" href="khafeef-v124.apk?v=20261225-7" download>
+<a class="sticky" id="sticky" href="khafeef-v124.apk?v=20261225-8" type="application/vnd.android.package-archive">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
   <span data-i18n="cta">Download</span>
 </a>
@@ -362,6 +368,14 @@
       if (dict[richKey]) rich[j].innerHTML = dict[richKey];
     }
     document.getElementById('lang').textContent = dict.switchLabel;
+  }
+
+  // The one value to bump with each release: the version button reads it.
+  var APP_VERSION = '1.2.4';
+  var verLink = document.getElementById('ver');
+  if (verLink) {
+    verLink.textContent = 'v' + APP_VERSION;
+    verLink.href = 'https://github.com/ms2sd/khafeef/releases/tag/v' + APP_VERSION;
   }
 
   var saved = null;
