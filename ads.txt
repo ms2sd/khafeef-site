@@ -1,4 +1,2 @@
 # ads.txt for khafeef-site.
-# Nothing is sold here yet. When the AdSense account is approved, uncomment the line below
-# and replace pub-0000000000000000 with the real publisher id.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-7405322453525001, DIRECT, f08c47fec0942fa0
