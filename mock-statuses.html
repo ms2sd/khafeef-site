@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:2340px;overflow:hidden;background:#F4F5FA;font-family:'Inter',system-ui,sans-serif;color:#0E1220}
+  .wrap{padding:0 56px}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;height:96px;padding:0 56px}
+  .head{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+  h1{font-size:56px;font-weight:800;letter-spacing:-1.4px}
+  .refresh{width:92px;height:92px;border-radius:999px;background:#fff;box-shadow:0 6px 22px rgba(16,24,48,.10);display:flex;align-items:center;justify-content:center}
+  .sub{font-size:34px;color:#6C7688;margin-top:12px}
+  .seg{display:flex;background:#E9EBF2;border-radius:999px;padding:8px;margin-top:38px}
+  .seg div{flex:1;text-align:center;padding:22px 0;font-size:34px;font-weight:700;border-radius:999px;color:#5B6478;display:flex;align-items:center;justify-content:center;gap:14px}
+  .seg .on{background:#fff;color:#0E1220;box-shadow:0 4px 14px rgba(16,24,48,.08)}
+  .pill{background:#E6E9FF;color:#4B5BFF;border-radius:999px;padding:4px 18px;font-size:28px;font-weight:700}
+  .chips{display:flex;gap:20px;margin-top:40px}
+  .chip{padding:20px 44px;border-radius:999px;font-size:34px;font-weight:700;background:#fff;color:#0E1220;box-shadow:0 4px 14px rgba(16,24,48,.06);display:flex;align-items:center;gap:14px}
+  .chip.on{background:#0E1220;color:#fff}
+  .chip.off{color:#9AA2B4}
+  .hint{font-size:30px;color:#8A93A6;margin-top:26px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:36px}
+  .tile{height:492px;border-radius:40px}
+  .t1{background:linear-gradient(160deg,#8E7BFF,#3F4ED8)}
+  .t2{background:linear-gradient(160deg,#4FD1A5,#1F7A63)}
+  .t3{background:linear-gradient(160deg,#FFB27A,#C2405E)}
+  .t4{background:linear-gradient(160deg,#7FC4FF,#2A55B8)}
+  .t5{background:linear-gradient(160deg,#FFD66B,#C98A16)}
+  .t6{background:linear-gradient(160deg,#FFA6D5,#A32C7A)}
+  .cta{position:absolute;left:56px;right:56px;bottom:206px;height:150px;border-radius:999px;background:linear-gradient(120deg,#5B6CFF,#7A6BFF);color:#fff;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:20px;box-shadow:0 18px 40px rgba(91,108,255,.35)}
+  .tabs{position:absolute;left:0;right:0;bottom:0;height:206px;background:#fff;border-top:1px solid #E7E9F0;display:flex}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:28px;color:#7B8497}
+  .tab.on{color:#4B5BFF;font-weight:700}
+  .ico{width:52px;height:52px}
+</style></head>
+<body>
+  <div class="statusbar"><span>2:43</span><span>17%</span></div>
+  <div class="wrap">
+    <div class="head">
+      <h1>WhatsApp statuses</h1>
+      <div class="refresh"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#0E1220" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></div>
+    </div>
+    <div class="sub">Updated now</div>
+    <div class="seg">
+      <div class="on">Photos <span class="pill">13</span></div>
+      <div>Videos <span class="pill">2</span></div>
+    </div>
+    <div class="chips">
+      <div class="chip on">WhatsApp</div>
+      <div class="chip off"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#9AA2B4" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Business</div>
+    </div>
+    <div class="hint">The one with a lock is not installed on this phone</div>
+    <div class="grid">
+      <div class="tile t1"></div><div class="tile t2"></div><div class="tile t3"></div>
+      <div class="tile t4"></div><div class="tile t5"></div><div class="tile t6"></div>
+    </div>
+  </div>
+  <div class="cta"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>Save statuses to gallery</div>
+  <div class="tabs">
+    <div class="tab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7B8497" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</div>
+    <div class="tab on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#4B5BFF" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 14l3-3 2 2 3-4"/></svg>Statuses</div>
+    <div class="tab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7B8497" stroke-width="2"><path d="M4 9V4h5"/><path d="M20 15v5h-5"/><path d="M4 9l6 6"/><path d="M20 15l-6-6"/></svg>Compress</div>
+    <div class="tab"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#7B8497" stroke-width="2"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>Settings</div>
+  </div>
+</body></html>
